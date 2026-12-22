@@ -12,22 +12,27 @@ button{border:0;border-radius:13px;padding:13px 17px;font:inherit;font-weight:80
 .options{display:grid;gap:10px;margin:16px 0}.opt{display:flex;gap:10px;text-align:left;align-items:flex-start;background:#fffcf8;color:var(--ink);border:2px solid #d4aa9f;border-radius:14px;padding:12px;font-weight:650;line-height:1.55}.opt.sel{background:var(--pale);border:2px solid var(--deep)}.badge{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:50%;background:#f4d0c7;font-weight:900}.sel .badge{background:var(--deep);color:white}
 textarea{width:100%;min-height:95px;border:2px solid #c98f83;border-radius:12px;padding:12px;font:inherit;color:var(--ink);background:#fffcf8}
 .card{background:#fff5ef;border:2px solid #e5b4a6;border-radius:16px;padding:18px;margin:16px 0}.type{display:inline-block;background:var(--pale);color:#96394a;border-radius:30px;padding:4px 12px;font-weight:850}
-.work{border-top:2px dashed #e2c1b7;padding:16px 0}.work label{display:block;font-weight:850}.work textarea{margin-top:8px;min-height:72px}.hide{display:none!important}footer{text-align:center;color:#735d52;font-size:.82rem;margin:16px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pills span{background:#fce3e6;color:#96394a;border:1.5px solid #e5b4a6;border-radius:30px;padding:4px 14px;font-weight:800;font-size:.92rem}.linebtn{background:#06c755;color:white;box-shadow:0 4px 0 #059e46;width:100%;padding:16px 17px;font-size:1.05rem}.linecard{background:#f2fbf4;border:2px solid #b7e4c7;border-radius:16px;padding:18px;margin:16px 0}button:disabled{background:#e8ddd6!important;color:#a08b80!important;box-shadow:none!important;cursor:not-allowed}#quizActions{position:sticky;bottom:10px;background:#fffdfbee;padding:10px;border-radius:16px;box-shadow:0 4px 16px #49312622}.work{border-top:2px dashed #e2c1b7;padding:16px 0}.work label{display:block;font-weight:850}.work textarea{margin-top:8px;min-height:72px}.hide{display:none!important}footer{text-align:center;color:#735d52;font-size:.82rem;margin:16px}
 @media(max-width:420px){main{width:calc(100% - 16px);margin:9px auto 24px}.box{padding:17px}}
 </style></head><body><main>
 <section class="box" id="intro"><div class="k">MIKAMI · FUTURE WORK</div><h1>私にも、できるかも。</h1>
 <p><b>私を大切にしながら、これからの未来を見つける診断</b></p>
+<div class="pills"><span>全6問</span><span>約1分</span><span>個人情報の入力なし</span></div>
+<p>子どものそばにいたいけれど、自分の人生もあきらめたくないママへ。</p>
 <p>今のあなたの気持ちに近いものを選びながら、自分のこれからを一緒に見つけていきましょう。</p>
-<p class="note">正解・不正解はありません。今の気持ちに一番近いものを選んでね。LINEで受け取った方は、そのまま診断を始めてください。</p>
-<div class="actions"><button class="primary" id="start">診断をはじめる</button></div></section>
+<p>診断のあとには、今のあなたのタイプと「今日の小さな一歩」、未来づくりワークを受け取れます。</p>
+<p class="note">正解・不正解はありません。今の気持ちに一番近いものを選んでね。LINEから来た方も、ここからそのまま始められます。</p>
+<div class="actions"><button class="primary" id="start">診断をはじめる</button></div>
+<p class="note">にこ道みかみ｜医療的ケア児だった三女を見送った天使ママ。マインド×筆文字×おうち起業を届けています。</p></section>
 <section class="box hide" id="quiz"><div class="k">FUTURE DIAGNOSIS</div><b id="qnum"></b><div class="progress"><div class="bar" id="bar"></div></div><h2 id="q"></h2><div class="options" id="opts"></div>
-<div id="other" class="hide"><b>今の気持ちを自由に書いてみてね</b><textarea id="otherText" placeholder="うまくまとまらなくても大丈夫。そのまま書いてね。"></textarea><p class="note">自由記入は診断の点数には加えず、結果画面に表示します。</p></div>
-<div class="actions"><button class="secondary" id="back">戻る</button><button class="primary" id="next" disabled>次へ</button></div></section>
+<div id="other" class="hide"><b>今の気持ちを自由に書いてみてね</b><textarea id="otherText" placeholder="例：本当は、自分の時間もほしい"></textarea><p class="note">自由記入は診断の点数には加えず、結果画面に表示します。書かなくても進めます。</p></div>
+<div class="actions" id="quizActions"><button class="secondary" id="back">戻る</button><button class="primary" id="next" disabled>次へ</button></div></section>
 <section class="box hide" id="result"><div class="k">YOUR RESULT</div><h1>今のあなたの診断結果</h1><div class="card" id="resultCard"></div><div class="card hide" id="written"></div>
+<div class="linecard"><p><b>診断おつかれさまでした。</b></p><p>公式LINEでは、自分の人生も大切にしたいママへ向けて、筆文字と言葉、心を整えるヒントを届けています。</p><p>よかったら、続きをLINEで受け取ってくださいね。</p><div class="actions"><button class="linebtn" id="lineTop">公式LINEで続きを受け取る</button></div><p class="note">登録は無料です。あなたのペースで大丈夫です。</p></div>
 <h2>これからの未来づくりワーク</h2><p>全部書かなくても大丈夫。気になるところから、あなたのペースで書いてみてね。</p><div id="works"></div>
 <div class="actions"><button class="primary" id="save">診断結果を画像で保存</button><button class="secondary" id="copy">ワークの回答をコピー</button></div>
 <p class="note">画像には診断タイプと結果メッセージが入ります。ワークの回答は画像に含まれません。</p>
-<div class="actions"><button class="secondary" id="line">公式LINEを見る</button><button class="secondary" id="restart">もう一度診断する</button></div></section>
+<div class="actions"><button class="linebtn" id="line">公式LINEで続きを受け取る</button><button class="secondary" id="restart">もう一度診断する</button></div></section>
 <footer>あなた自身の人生も、大切にしていい。</footer></main>
 <script>
 const LINE_URL="https://lin.ee/UHhTVCz";
@@ -37,7 +42,7 @@ const Q=[
 ["自分のことを、どう感じていますか？",["自分のことはいつも後回しになっている","私には特別な才能や資格がないと思う","好きなことはあるけれど、自信が持てない","人に話せる経験や、伝えられることがあると思う","自信はまだないけれど、何かに挑戦してみたい"]],
 ["これまでの経験について、どう思いますか？",["振り返る余裕もないくらい、毎日を頑張ってきた","経験はあるけれど、自分には価値がない気がする","昔好きだったことや、夢中になれたことを思い出したい","自分の経験が誰かの助けになるかもしれない","これまでの経験を何かの形にしてみたい"]],
 ["これから、どんな未来を増やしたい？",["自分の時間や心の余裕を増やしたい","自分にもできることがあると感じたい","好きなことを楽しみ、自分らしく過ごしたい","誰かの役に立ち、同じ想いを持つ仲間とつながりたい","家で働き、自分の収入をつくりたい"]],
-["今のあなたが、これから始めてみたいことは？",["まずは自分の心と身体を大切にしたい","自分の好きなことや得意なことを見つけたい","これまでの経験や頑張ってきたことを振り返りたい","同じような経験をした人とつながったり、誰かの役に立つことをしてみたい","好きなことを仕事にしたり、自分の収入につながることを始めたい","その他（自由に書いてみる）"]]
+["今のあなたが、これから始めてみたいことは？",["まずは自分の心と身体を大切にしたい","自分の好きなことや得意なことを見つけたい","これまでの経験や頑張ってきたことを振り返りたい","同じような経験をした人とつながったり、誰かの役に立つことをしてみたい","好きなことを仕事にしたり、自分の収入につながることを始めたい","その他（自由に書いてみる・書かなくても進めます）"]]
 ];
 const R={
 A:["心の余白をつくるタイプ","まずは、あなた自身を大切にすることから。","毎日、目の前のことに一生懸命向き合ってきたんだね。今は何かを始める前に、休むことや誰かに頼ることも大切な一歩。","今日、自分のために5分だけ何もしない時間をつくってみよう。"],
@@ -55,18 +60,18 @@ const W=[
 ];
 let i=0,A=Array(6).fill(null),otherValue="",chosen=null;const $=x=>document.getElementById(x);
 function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hide",x!==id));window.scrollTo(0,0)}
-function draw(){ $("qnum").textContent=`QUESTION ${i+1} / 6`; $("bar").style.width=((i+1)/6*100)+"%";$("q").textContent=Q[i][0];$("opts").innerHTML="";
+function draw(){ $("qnum").textContent=`${i+1} / 6問目（QUESTION ${i+1} / 6）`; $("bar").style.width=((i+1)/6*100)+"%";$("q").textContent=Q[i][0];$("opts").innerHTML="";
 Q[i][1].forEach((label,j)=>{let letter="ABCDEF"[j],b=document.createElement("button");b.className="opt"+(A[i]===letter?" sel":"");b.type="button";let badge=document.createElement("span");badge.className="badge";badge.textContent=letter;let t=document.createElement("span");t.textContent=label;b.append(badge,t);b.onclick=()=>{A[i]=letter;draw()};$("opts").append(b)});
-$("other").classList.toggle("hide",!(i===5&&A[i]==="F"));$("otherText").value=otherValue;$("back").disabled=i===0;$("next").disabled=!A[i]||(i===5&&A[i]==="F"&&!otherValue.trim());$("next").textContent=i===5?"診断結果を見る":"次へ";}
+$("other").classList.toggle("hide",!(i===5&&A[i]==="F"));$("otherText").value=otherValue;$("back").disabled=i===0;$("next").disabled=!A[i];$("next").textContent=!A[i]?"選んでね":(i===5?"診断結果を見る":"次へ");}
 function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function finish(){let counts={A:0,B:0,C:0,D:0,E:0};A.forEach(x=>{if(counts[x]!==undefined)counts[x]++});let max=Math.max(...Object.values(counts)),ties=Object.keys(counts).filter(x=>counts[x]===max),win=ties[0];[5,4,0].some(n=>{if(ties.includes(A[n])){win=A[n];return true}return false});chosen=win;
 let r=R[win];$("resultCard").innerHTML=`<span class="type">TYPE 0${"ABCDE".indexOf(win)+1}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>${r[2]}</p><p><b>今日の小さな一歩：</b>${r[3]}</p>`;
 $("written").classList.toggle("hide",A[5]!=="F");if(A[5]==="F")$("written").innerHTML="<b>あなたが書いてくれた言葉</b><p>"+esc(otherValue)+"</p>";
 $("works").innerHTML="";W.forEach((w,n)=>{let d=document.createElement("div");d.className="work";let l=document.createElement("label");l.textContent=w[0];let s=document.createElement("small");s.textContent=w[1];let t=document.createElement("textarea");t.dataset.work=n;t.placeholder="思いつくことを自由に書いてね";d.append(l,s,t);$("works").append(d)});show("result")}
 $("start").onclick=()=>{i=0;show("quiz");draw()};$("back").onclick=()=>{if(i>0){i--;draw()}};$("next").onclick=()=>{if(i<5){i++;draw()}else finish()};
-$("otherText").oninput=e=>{otherValue=e.target.value;$("next").disabled=!otherValue.trim()};
+$("otherText").oninput=e=>{otherValue=e.target.value};
 $("restart").onclick=()=>{i=0;A=Array(6).fill(null);otherValue="";chosen=null;show("intro")};
 $("copy").onclick=async()=>{let s=[...document.querySelectorAll("[data-work]")].map((x,n)=>W[n][0]+"\n"+x.value).join("\n\n");try{await navigator.clipboard.writeText(s);alert("ワークの回答をコピーしました。")}catch(e){alert(s)}};
-$("line").onclick=()=>{if(LINE_URL.includes("ここに公式LINE"))alert("公開前にLINE_URLへ公式LINEのURLを設定してください。");else window.open(LINE_URL,"_blank","noopener")};
+["line","lineTop"].forEach(id=>{$(id).onclick=()=>{if(LINE_URL.includes("ここに公式LINE"))alert("公開前にLINE_URLへ公式LINEのURLを設定してください。");else window.open(LINE_URL,"_blank","noopener")}});
 $("save").onclick=()=>{let r=R[chosen],c=document.createElement("canvas"),x=c.getContext("2d");c.width=1000;c.height=1100;x.fillStyle="#fff8ec";x.fillRect(0,0,1000,1100);x.textAlign="center";x.fillStyle="#493126";x.font="bold 48px sans-serif";x.fillText("私にも、できるかも。",500,100);x.fillStyle="#c9475b";x.font="bold 34px sans-serif";x.fillText("あなたの診断結果",500,175);x.fillStyle="#57372c";x.font="bold 40px sans-serif";let y=275;[r[0],r[1],r[2],"今日の小さな一歩："+r[3]].forEach((s,n)=>{let lines=[],line="";for(let ch of s){if(x.measureText(line+ch).width>820&&line){lines.push(line);line=ch}else line+=ch}if(line)lines.push(line);x.font=n===0?"bold 40px sans-serif":"30px sans-serif";lines.forEach(t=>{x.fillText(t,500,y);y+=48});y+=22});x.fillStyle="#735d52";x.font="26px sans-serif";x.fillText("あなた自身の人生も、大切にしていい。",500,1050);let a=document.createElement("a");a.download="mikami-diagnosis-result.png";a.href=c.toDataURL("image/png");a.click()};
 </script></body></html>
